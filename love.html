@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 🌊</title>
+    <style>
+        :root {
+            --sea: #0077be;
+            --sand: #f2d2a9;
+            --heart: #ff4d6d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, var(--sea) 60%, var(--sand) 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Waves */
+        .ocean { 
+            height: 5%; width:100%; position:absolute; bottom:0; left:0; background: #015c92;
+        }
+        .wave {
+            background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg) repeat-x; 
+            position: absolute; top: -198px; width: 6400px; height: 198px; animation: wave 7s cubic-bezier( 0.36, 0.45, 0.63, 0.53) infinite; transform: translate3d(0, 0, 0);
+        }
+        @keyframes wave {
+            0% { margin-left: 0; }
+            100% { margin-left: -1600px; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            z-index: 100;
+            border: 5px solid white;
+        }
+
+        h1 { color: var(--heart); font-size: 2.5rem; margin-bottom: 20px; }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn { background: var(--heart); color: white; }
+        #noBtn { background: #555; color: white; position: relative; }
+
+        .heart-float {
+            position: absolute;
+            color: var(--heart);
+            pointer-events: none;
+            z-index: 1;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean">
+        <div class="wave"></div>
+    </div>
+
+    <div class="container" id="card">
+        <div id="content">
+            <h1 id="headerText">Will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="accept()">Yes!</button>
+                <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClicks = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        function moveNo() {
+            noClicks++;
+            
+            // Randomly move the button
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Make the Yes button bigger every time they try to say No
+            let currentSize = 1 + (noClicks * 0.2);
+            yesBtn.style.transform = `scale(${currentSize})`;
+            
+            // Add funny messages
+            if(noClicks == 2) noBtn.innerHTML = "Are you sure?";
+            if(noClicks == 4) noBtn.innerHTML = "Calculated risk...";
+            if(noClicks == 6) noBtn.innerHTML = "Wait, stop!";
+        }
+
+        function accept() {
+            document.getElementById('content').innerHTML = `
+                <h1>Yay! ❤️🌊</h1>
+                <p style="font-size: 1.3rem;">I'll start packing the beach towels!</p>
+                <div style="font-size: 4rem;">🐚🍹🌴</div>
+            `;
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Periodic background hearts
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
